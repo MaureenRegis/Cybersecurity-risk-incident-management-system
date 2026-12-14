@@ -1,17 +1,28 @@
 # Cybersecurity-risk-incident-management-system
 
-## Project Objective
+## 1. Project Objective
 
-The Cybersecurity Risk & Incident Management System is a Microsoft Power Platform solution designed to help organizations centrally manage cybersecurity risks, security incidents, and remediation activities. The solution uses Microsoft Dataverse to store and relate data across risks, incidents, employees, departments, and remediation tasks. A Model-Driven App provides a centralized interface for tracking risks, investigating incidents, assigning owners, and monitoring remediation efforts. Power Automate workflows automate notifications, escalations, and compliance reporting. 【1-f85cc4\|1】
+The **Cybersecurity Risk & Incident Management System** is a Microsoft Power Platform solution designed to help organizations centrally manage cybersecurity risks, security incidents, and remediation activities.
+
+Using **Microsoft Dataverse**, I created and related tables for risks, incidents, employees, departments, and remediation tasks. A **Model-Driven App** was developed to provide users with forms, dashboards, views, and reports for tracking risks, investigating incidents, assigning owners, and monitoring remediation efforts.
+
+**Power Automate** workflows were implemented to automate key business processes, including:
+
+- Incident notification alerts
+- High-risk issue escalations
+- Compliance reporting
+- Remediation tracking
+
+This project simulates a real-world enterprise application that improves visibility, accountability, and operational efficiency while providing hands-on experience with Microsoft Power Platform technologies.
 
 ### Key Objectives
 
 - Identify cybersecurity risks
 - Report and investigate security incidents
-- Assign and track remediation tasks
-- Monitor organizational risk levels
+- Assign remediation tasks
+- Monitor risk levels
 - Automate notifications and reporting
-- Improve security visibility and accountability 【1-f85cc4\|3】
+- Improve security visibility and accountability
 
 ### Technologies Used
 
@@ -19,31 +30,36 @@ The Cybersecurity Risk & Incident Management System is a Microsoft Power Platfor
 - Microsoft Power Apps (Model-Driven App)
 - Microsoft Power Automate
 - Business Rules
-- Dashboards and Reporting 【1-f85cc4\|4】
+- Dashboards and Reporting
 
 ---
 
-## Dataverse Database Design
+## 2. Dataverse Database Design
 
-The foundation of the solution is built using Microsoft Dataverse. Multiple tables were created to support governance, risk, and compliance workflows. 【1-f85cc4\|5】
+The first phase of the project involved designing the data model in Dataverse.
 
 ### Department Table
 
 Stores organizational department information.
 
-**Fields**
+#### Fields
+
 - Department Name
 - Manager
 - Description
 
-**Purpose**
-- Organize cybersecurity risks and incidents by department. 【1-f85cc4\|7】
+#### Purpose
+
+Organize cybersecurity risks and incidents by department.
+
+---
 
 ### Incident Table
 
 Stores reported cybersecurity incidents.
 
-**Fields**
+#### Fields
+
 - Incident ID
 - Title
 - Description
@@ -52,39 +68,46 @@ Stores reported cybersecurity incidents.
 - Reported By
 - Assigned Analyst
 
-**Purpose**
-- Track cybersecurity events requiring investigation.
+#### Purpose
 
-**Examples**
+Track cybersecurity events requiring investigation.
+
+#### Examples
+
 - Phishing Attack
 - Malware Infection
 - Suspicious Login
-- Unauthorized Access 【1-f85cc4\|10】
+- Unauthorized Access
+
+---
 
 ### Remediation Task Table
 
 Stores corrective actions and remediation activities.
 
-**Fields**
+#### Fields
+
 - Task Name
 - Assigned To
 - Related Risk
 - Due Date
 - Status
 
-**Purpose**
-- Track security improvement activities through completion.
+#### Purpose
 
-**Examples**
+Track security improvement activities through completion.
+
+#### Examples
+
 - Patch Vulnerable Server
 - Review User Permissions
-- Update Firewall Rules 【1-f85cc4\|15】
+- Update Firewall Rules
 
 ---
 
-## Data Relationships
+## 3. Relationships Between Tables
 
-Relationships were established to connect organizational data and support incident management workflows. 【1-f85cc4\|20】
+Relationships were established to connect business data and support cybersecurity workflows.
 
 ### Department → Employee
 
@@ -126,13 +149,11 @@ Incident
 Remediation Tasks
 ```
 
-【1-f85cc4\|23】
-
 ---
 
-## Model-Driven Application
+## 4. Model-Driven App Development
 
-A Model-Driven App named **Cybersecurity Risk Management App** was created to provide a centralized interface for cybersecurity operations. 【1-f85cc4\|43】
+A Model-Driven App named **Cybersecurity Risk Management App** was created.
 
 ### Included Tables
 
@@ -144,15 +165,17 @@ A Model-Driven App named **Cybersecurity Risk Management App** was created to pr
 
 ### Purpose
 
-Provide a single location for users to manage cybersecurity risks, incidents, and remediation efforts. 【1-f85cc4\|47】
+Provide users with a single interface to manage cybersecurity risks, incidents, and remediation activities.
 
 ---
 
-## Forms
+## 5. Forms
 
-Custom forms were generated for each table to support data entry and management. 【1-f85cc4\|50】
+Custom forms were created for each table to support data entry and management.
 
 ### Risk Form
+
+Contains:
 
 - Risk Title
 - Description
@@ -164,6 +187,8 @@ Custom forms were generated for each table to support data entry and management.
 
 ### Incident Form
 
+Contains:
+
 - Incident Title
 - Severity
 - Description
@@ -172,18 +197,18 @@ Custom forms were generated for each table to support data entry and management.
 
 ### Remediation Task Form
 
+Contains:
+
 - Task Name
 - Owner
 - Due Date
 - Status
 
-【1-f85cc4\|53】
-
 ---
 
-## Business Rules
+## 6. Business Rules
 
-Business Rules were implemented to automate risk classification without requiring custom code. 【1-f85cc4\|59】
+Business Rules were implemented to automate risk classification without requiring custom code.
 
 ### Example Rule
 
@@ -199,107 +224,156 @@ Risk Score >= 6
 High Risk
 ```
 
-**Purpose**
+### Purpose
 
-Automatically identify and prioritize significant cybersecurity risks. 【1-f85cc4\|61】
+Automatically identify and prioritize significant cybersecurity risks.
 
 ---
 
-## Power Automate Workflows
+## 7. Power Automate Flows
 
-Three Power Automate workflows were implemented and tested. 【1-f85cc4\|68】
+Three automated workflows were designed, implemented, and tested.
 
-### 1. Incident Notification Flow
+### Flow 1: Incident Notification Flow
 
-**Purpose**
-- Notify security personnel when a new incident is reported.
+#### Purpose
 
-**Trigger**
-- When a new incident record is created.
+Notify security personnel when a new incident is reported.
 
-**Action**
-- Send an email notification.
+#### Trigger
 
-**Testing**
-- Successfully tested
-- Email notifications received 【1-f85cc4\|70】
+```text
+When a new Incident record is created
+```
 
-### 2. High-Risk Escalation Flow
+#### Action
 
-**Purpose**
-- Escalate significant cybersecurity risks to management.
+```text
+Send Email Notification
+```
 
-**Trigger**
-- When a risk is created or modified.
+#### Example Email
 
-**Condition**
+```text
+New Incident Reported
+
+Please review the new security incident.
+```
+
+#### Testing
+
+✅ Tested Successfully
+
+✅ Notification Email Received
+
+---
+
+### Flow 2: High-Risk Escalation Flow
+
+#### Purpose
+
+Escalate serious cybersecurity risks to management.
+
+#### Trigger
+
+```text
+When a Risk is created or modified
+```
+
+#### Condition
 
 ```text
 Risk Score >= 6
 ```
 
-**Action**
-- Send escalation email notification.
+#### Action
 
-**Email Subject**
+```text
+Send Escalation Email
+```
+
+#### Email Subject
 
 ```text
 HIGH RISK ALERT - Immediate Review Required
 ```
 
-**Testing**
-- Successfully tested
-- Escalation email received 【1-f85cc4\|83】
+#### Testing
 
-### 3. Monthly Compliance Report Flow
+✅ Tested Successfully
 
-**Purpose**
-- Provide recurring compliance updates to management.
-
-**Trigger**
-- Monthly scheduled workflow.
-
-**Action**
-- Deliver automated compliance reports. 【1-f85cc4\|96】
+✅ Escalation Email Received
 
 ---
 
-## Dashboard
+### Flow 3: Monthly Compliance Report Flow
 
-The solution includes a dashboard built into the Model-Driven App. 【1-f85cc4\|101】
+#### Purpose
+
+Provide management with recurring compliance and governance reporting.
+
+#### Trigger
+
+```text
+Monthly Scheduled Flow
+```
+
+#### Action
+
+```text
+Generate and Send Compliance Report
+```
+
+#### Testing
+
+✅ Tested Successfully
+
+✅ Compliance Report Email Received
+
+---
+
+## 8. Dashboard Creation
+
+A dashboard was added to the Model-Driven App to enhance visibility and reporting.
 
 ### Dashboard Added
 
-**Microsoft Dynamics 365 Overview**
+```text
+Microsoft Dynamics 365 Overview
+```
+
+### Purpose
+
+Provide a centralized overview of organizational cybersecurity information.
 
 ### Benefits
 
 - Quick visibility into operational data
-- Continuous monitoring
-- Improved decision-making capabilities 【1-f85cc4\|102】
+- Continuous monitoring of risks and incidents
+- Improved decision-making capabilities
 
 ---
 
-## Business Value
+## 9. Business Value
 
-This solution delivers measurable governance, risk, and compliance benefits. 【1-f85cc4\|108】
+This solution delivers significant Governance, Risk, and Compliance (GRC) benefits.
 
 ### Visibility
 
-Security teams can monitor risks, incidents, and remediation activities from a single application. 【1-f85cc4\|110】
+Security teams can view all risks, incidents, and remediation activities from a single application.
 
 ### Automation
 
-Manual notification and reporting activities are automated through Power Automate workflows. 【1-f85cc4\|112】
+Manual notification and reporting processes have been replaced with automated workflows.
 
 ### Accountability
 
-Every risk, incident, and remediation task has an assigned owner. 【1-f85cc4\|114】
+Every risk, incident, and remediation task has an assigned owner.
 
 ### Compliance
 
-Management receives recurring compliance reports to support oversight and governance activities. 【1-f85cc4\|116】
+Management receives recurring compliance reports that support governance and oversight activities.
 
 ### Efficiency
 
-Security analysts spend less time on manual communication and reporting tasks, allowing greater focus on risk management activities. 【1-f85cc4\|118】
+Security analysts spend less time on manual communication and reporting tasks, allowing greater focus on risk management and incident response.
